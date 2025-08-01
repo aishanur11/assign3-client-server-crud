@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TicketTrack API Documentation</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; }
+    h1 { color: #4B0082; }
+    code { background-color: #f4f4f4; padding: 2px 4px; border-radius: 4px; }
+    pre { background-color: #f0f0f0; padding: 1em; overflow-x: auto; border-radius: 6px; }
+    hr { margin: 2em 0; }
+  </style>
+</head>
+<body>
+
+<h1>TicketTrack RESTful API Documentation</h1>
+
+<p>This API allows you to manage buyer information for event ticketing. It supports basic CRUD operations and allows searching for buyers by name.</p>
+
+<hr>
+
+<h2>Base URL</h2>
+<p><code>http://localhost:2000</code></p>
+
+<hr>
+
+<h2>Endpoints</h2>
+
+<h3>GET /buyers</h3>
+<p>Retrieve all buyers.</p>
+<pre>
+GET /buyers
+Response: 200 OK
+[
+  {
+    "buyer_id": 1,
+    "first_name": "Aisha",
+    "last_name": "Nur",
+    "email": "aisha@example.com",
+    "phone": "1234567890",
+    "number_of_tickets": 3
+  }
+]
+</pre>
+
+<h3>GET /:name</h3>
+<p>Search buyers by first or last name (case-insensitive).</p>
+<pre>
+GET /aisha
+Response: 200 OK or 404 Not Found
+</pre>
+
+<h3>POST /:name</h3>
+<p>Create a new buyer. First name is passed in the URL. Other data in JSON body.</p>
+<pre>
+POST /aisha
+Body:
+{
+  "last_name": "Nur",
+  "email": "aisha@example.com",
+  "phone": "1234567890",
+  "number_of_tickets": 3
+}
+Response: 201 Created
+</pre>
+
+<h3>PUT /:id</h3>
+<p>Update a buyer using their ID.</p>
+<pre>
+PUT /3
+Body:
+{
+  "first_name": "Aisha",
+  "last_name": "Nur",
+  "email": "aisha@example.com",
+  "phone": "0987654321",
+  "number_of_tickets": 5
+}
+Response: 200 OK or 404 Not Found
+</pre>
+
+<h3>DELETE /:id</h3>
+<p>Delete a buyer by ID.</p>
+<pre>
+DELETE /3
+Response: 200 OK or 404 Not Found
+</pre>
+
+<hr>
+
+<h2>HTTP Status Codes</h2>
+<ul>
+  <li><strong>200 OK</strong> – Request successful</li>
+  <li><strong>201 Created</strong> – Resource successfully created</li>
+  <li><strong>400 Bad Request</strong> – Missing or invalid input</li>
+  <li><strong>404 Not Found</strong> – No record matches the request</li>
+  <li><strong>500 Internal Server Error</strong> – Server or database issue</li>
+</ul>
+
+<hr>
+
+<h2>Data Format</h2>
+<p>All requests and responses use JSON format.</p>
+
+<pre>
+Content-Type: application/json
+</pre>
+
+<hr>
+
+<h2>Sample cURL Commands</h2>
+
+<pre>
+curl http://localhost:2000/buyers
+
+curl -X POST http://localhost:2000/aisha \
+-H "Content-Type: application/json" \
+-d '{"last_name":"Nur","email":"aisha@example.com","phone":"1234567890","number_of_tickets":3}'
+</pre>
+
+</body>
+</html>
